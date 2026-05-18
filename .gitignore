@@ -5,3 +5,6 @@ data/
 *.mp3
 *.wav
 *.avi
+env/
+runs/
+custom_dataset/
