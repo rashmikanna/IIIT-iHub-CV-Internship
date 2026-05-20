@@ -8,7 +8,7 @@ This project uses computer vision to automatically track bees returning to a hiv
 This was built during my computer vision internship at iHub-Data, IIIT Hyderabad.
 
 **Inference Demo:**
-> ![Inference Demo](path/to/your/demo_video.gif)
+> ![Inference Demo](final_bee_tracker_real.gif)
 
 ## How It Works
 I built a custom dataset from high-speed Flow Hive footage and trained a YOLO model to track the bees.
@@ -23,20 +23,22 @@ I built a custom dataset from high-speed Flow Hive footage and trained a YOLO mo
 
 **1. Clone the repo and set up the environment:**
 
+```bash
 git clone [https://github.com/rashmikanna/IIIT-iHub-CV-Internship.git](https://github.com/rashmikanna/IIIT-iHub-CV-Internship.git)
-cd IIIT-iHub-CV-Internship
-python3 -m venv env
+cd IIIT-iHub-CV-Internship 
+python3 -m venv env 
 source env/bin/activate
 pip install ultralytics
+```
 
 **2. Run inference on a test folder:**
-
+```bash
 yolo task=detect mode=predict model=runs/detect/train-3/weights/best.pt source=custom_dataset/images/test/ save=True
-
+```
 **3. Stitch the output back into a video:**
-
+```bash
 ffmpeg -framerate 2 -pattern_type glob -i 'runs/detect/predict/*.jpg' -c:v libx264 -pix_fmt yuv420p output_tracking.mp4
-
+```
 ## What's Next
 This current version is a proof-of-concept. Because it was trained on only 100 images for 30 epochs, it struggles slightly with dense swarms.
 
