@@ -1,14 +1,18 @@
-# Pollen Foraging Vision Tracker 🐝
+# Pollen Foraging CV Tracker 
 
 [![YOLO26](https://img.shields.io/badge/YOLO-26-blue.svg)](https://ultralytics.com)
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-yellow.svg)](https://www.python.org/)
 
-This project uses computer vision to automatically track bees returning to a hive. Tracking bee traffic helps us understand colony health and local biodiversity without having to open the hive and disturb the bees. 
+This project uses computer vision to detect bees in video, as a first step towards automatically tracking pollen foraging at the hive. Watching bee traffic helps us understand colony health and local biodiversity without having to open the hive and disturb the bees.
 
 This was built during my computer vision internship at iHub-Data, IIIT Hyderabad.
 
 **Inference Demo:**
 > ![Inference Demo](final_bee_tracker_real.gif)
+
+## Why Pollen?
+
+Pollen is a colony's main source of protein, and foragers carry it home in visible loads on their hind legs. How much comes in depends on what is flowering nearby, the weather and what the colony needs. Counting pollen-carrying bees could give a simple signal of foraging success and, over time, of changes in the local environment.
 
 ## How It Works
 I built a custom dataset from high-speed Flow Hive footage and trained a YOLO model to track the bees.
@@ -19,33 +23,18 @@ I built a custom dataset from high-speed Flow Hive footage and trained a YOLO mo
 * **Training:** Trained a custom YOLO26 Nano model for 30 epochs on a local CPU. 
 * **Results:** Reached a validation mAP50 of `0.654` on the initial proof-of-concept run.
 
-## How to Run It
+## What I Learned
+* Pretrained models don't cover insects. The stock YOLO26 model spotted the moving bees but called them people or trucks, which is why I built a custom dataset.
+* Dense clusters are hard to cover. The model finds large, isolated bees but misses most of them in crowded scenes.
 
-**1. Clone the repo and set up the environment:**
-
-```bash
-git clone [https://github.com/rashmikanna/IIIT-iHub-CV-Internship.git](https://github.com/rashmikanna/IIIT-iHub-CV-Internship.git)
-cd IIIT-iHub-CV-Internship 
-python3 -m venv env 
-source env/bin/activate
-pip install ultralytics
-```
-
-**2. Run inference on a test folder:**
-```bash
-yolo task=detect mode=predict model=runs/detect/train-3/weights/best.pt source=custom_dataset/images/test/ save=True
-```
-**3. Stitch the output back into a video:**
-```bash
-ffmpeg -framerate 2 -pattern_type glob -i 'runs/detect/predict/*.jpg' -c:v libx264 -pix_fmt yuv420p output_tracking.mp4
-```
 ## What's Next
-This current version is a proof-of-concept. Because it was trained on only 100 images for 30 epochs, it struggles slightly with dense swarms.
 
-To make this production-ready, I plan to:
+This current version is a proof-of-concept that detects bees. Version 2 is in progress, and I plan to:
 
-Scale the dataset to 2,000+ hand-labeled images.
+Train on a larger dataset with both bee and pollen labels, using a GPU.
+Test on footage the model has never seen.
+Track individual bees and count the ones returning with pollen.
 
-Move training to a GPU instance to run more epochs.
+## Credits
 
-Extract the [x, y, w, h] coordinates from the outputs to build an automated, real-time bee counter.
+Source footage © 2015 honeyflow.com, film by Mirabai Nicholson-McKellar. Used here for learning.
